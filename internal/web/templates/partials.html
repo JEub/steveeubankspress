@@ -1,0 +1,85 @@
+{{define "masthead"}}
+<header class="masthead">
+  <div class="masthead__strip">
+    <div class="container masthead__strip-inner">
+      <time class="masthead__date" datetime="{{.MastISO}}">{{.MastDate}}</time>
+      <span class="masthead__edition">Official author site</span>
+      <span class="masthead__mark">Est. MMXXVI</span>
+    </div>
+  </div>
+  <div class="container masthead__brand">
+    <a class="masthead__logo" href="/">
+      <span class="masthead__logo-line">Steve</span>
+      <span class="masthead__logo-line masthead__logo-line--em">Eubanks</span>
+    </a>
+  </div>
+  <nav class="nav" aria-label="Primary">
+    <hr class="rule">
+    <ul class="container nav__list">
+      <li><a href="/" {{if eq .Active "home"}}class="is-active" aria-current="page"{{end}}>Home</a></li>
+      <li><a href="/books" {{if eq .Active "books"}}class="is-active" aria-current="page"{{end}}>Books</a></li>
+      <li><a href="/about" {{if eq .Active "about"}}class="is-active" aria-current="page"{{end}}>About</a></li>
+      <li><a href="/press" {{if eq .Active "press"}}class="is-active" aria-current="page"{{end}}>Press</a></li>
+      <li><a href="/contact" {{if eq .Active "contact"}}class="is-active" aria-current="page"{{end}}>Contact</a></li>
+    </ul>
+    <hr class="rule rule--double rule--accent">
+  </nav>
+</header>
+{{end}}
+
+{{define "footer"}}
+<footer class="footer">
+  <hr class="rule rule--double rule--accent">
+  <section class="container footer__signup" aria-labelledby="signup-heading">
+    <p class="kicker kicker--ink">Subscribe</p>
+    <h2 id="signup-heading" class="headline headline--md">Dispatches from the desk.</h2>
+    <p class="deck">An occasional letter on new books is not mailed from this site yet.</p>
+    {{/* TODO(later PR): wire a newsletter provider. Until then, correspondence goes to the contact page. */}}
+    <a class="btn btn--solid" href="/contact">Write to the desk</a>
+  </section>
+  <hr class="rule">
+  <section class="container footer__bottom">
+    <div class="footer__col">
+      <p class="kicker">Steve Eubanks</p>
+      <p class="footer__sig">Author · Journalist</p>
+    </div>
+    <nav class="footer__nav" aria-label="Footer">
+      <a href="/books">Books</a>
+      <a href="/about">About</a>
+      <a href="/press">Press</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="footer__social">
+      <a class="icon-link" href="https://www.facebook.com/steve.eubanks.16/">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.6l.4-3H13v-1c0-.6.4-1 1-1z"/></svg>
+        <span>Facebook</span>
+      </a>
+      <a class="icon-link" href="https://twitter.com/jseubanks">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M22 5.8c-.7.3-1.5.6-2.2.7.8-.5 1.4-1.2 1.7-2.1-.8.5-1.6.8-2.5 1A3.7 3.7 0 0 0 12 8.8a10.5 10.5 0 0 1-7.6-3.9 3.7 3.7 0 0 0 1.1 5 3.6 3.6 0 0 1-1.7-.5v.1a3.7 3.7 0 0 0 3 3.6 3.7 3.7 0 0 1-1.7.1 3.7 3.7 0 0 0 3.5 2.6A7.5 7.5 0 0 1 2 17.5a10.5 10.5 0 0 0 5.7 1.7c6.8 0 10.5-5.6 10.5-10.5v-.5c.7-.5 1.4-1.2 1.8-1.9z"/></svg>
+        <span>Twitter</span>
+      </a>
+    </div>
+    <p class="footer__colophon">
+      © {{.Year}} Steve Eubanks. All rights reserved.<br>
+      <span class="footer__set">Set in Bodoni Moda and Source Serif.</span>
+    </p>
+  </section>
+</footer>
+{{end}}
+
+{{define "book-card"}}
+<a class="card" href="/books/{{.Slug}}">
+  <div class="card__cover">
+    {{if .Cover}}
+    <img src="{{.Cover}}" alt="Cover of {{.Title}}" loading="lazy" width="400" height="600">
+    {{else}}
+    <div class="card__cover-placeholder" aria-hidden="true"><span>{{.Title}}</span></div>
+    {{end}}
+  </div>
+  <div class="card__body">
+    {{if .TagLine}}<p class="kicker">{{.TagLine}}</p>{{end}}
+    <h2 class="headline headline--sm card__title">{{.Title}}</h2>
+    {{if .Subtitle}}<p class="card__subtitle">{{.Subtitle}}</p>{{end}}
+  </div>
+</a>
+{{end}}

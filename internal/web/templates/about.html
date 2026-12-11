@@ -1,0 +1,26 @@
+{{define "content"}}
+<article class="about">
+  <header class="container about__head">
+    <p class="kicker">The author</p>
+    <h1 class="headline headline--xl">Steve <em>Eubanks</em></h1>
+  </header>
+  <hr class="rule rule--double rule--accent about__rule">
+  <div class="container about__layout">
+    <section class="about__body" aria-label="Biography">
+      {{range $i, $p := paragraphs .Body}}
+      <p{{if eq $i 0}} class="dropcap"{{end}}>{{$p}}</p>
+      {{end}}
+    </section>
+    <aside class="about__rail">
+      <figure class="about__portrait">
+        <img src="/static/img/steve-eubanks.jpg" alt="Steve Eubanks" width="640" height="800">
+      </figure>
+      <div class="about__card">
+        <p class="kicker">Books</p>
+        <p>The catalog is the published list of titles from this site.</p>
+        <a class="btn btn--solid" href="/books">Browse the books</a>
+      </div>
+    </aside>
+  </div>
+</article>
+{{end}}

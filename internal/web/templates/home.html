@@ -1,0 +1,81 @@
+{{define "content"}}
+<article class="home">
+  <section class="container hero" aria-labelledby="hero-heading">
+    <div class="hero__meta">
+      <p class="kicker">The latest</p>
+    </div>
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <h1 id="hero-heading" class="headline headline--xl"><em>Stories</em><br>worth<br>telling.</h1>
+        <p class="deck">The official site of Steve Eubanks, New York Times bestselling author and award-winning journalist.</p>
+        <div class="hero__cta">
+          <a class="btn btn--accent" href="/books">Explore the books</a>
+          <a class="btn" href="/about">About the author</a>
+        </div>
+      </div>
+
+      {{if .Featured}}
+      <aside class="hero__feature" aria-label="Featured book">
+        <a class="hero__feature-link" href="/books/{{.Featured.Slug}}">
+          <div class="hero__feature-cover">
+            {{if .Featured.Cover}}
+            <img src="{{.Featured.Cover}}" alt="Cover of {{.Featured.Title}}" width="600" height="800">
+            {{else}}
+            <div class="hero__feature-placeholder">
+              <span class="kicker kicker--gold">Featured</span>
+              <p class="headline headline--sm hero__feature-fallback">{{.Featured.Title}}</p>
+            </div>
+            {{end}}
+          </div>
+          <div class="hero__feature-meta">
+            <p class="kicker">Featured</p>
+            <h2 class="headline headline--md">{{.Featured.Title}}</h2>
+            {{if .Featured.Subtitle}}<p class="deck">{{.Featured.Subtitle}}</p>{{end}}
+            <p class="byline">Read more</p>
+          </div>
+        </a>
+      </aside>
+      {{else}}
+      <aside class="hero__feature" aria-label="Featured book">
+        <div class="hero__feature-cover">
+          <div class="hero__feature-placeholder">
+            <span class="kicker kicker--gold">The shelf</span>
+            <p class="headline headline--sm hero__feature-fallback">No featured title yet.</p>
+          </div>
+        </div>
+      </aside>
+      {{end}}
+    </div>
+  </section>
+
+  <hr class="rule rule--double home__rule">
+
+  <section class="container toc" aria-labelledby="stacks-heading">
+    <div class="toc__head">
+      <p class="kicker">The catalog</p>
+      <h2 id="stacks-heading" class="headline headline--lg">From the stacks</h2>
+    </div>
+    {{if .Books}}
+    <div class="toc__grid">
+      {{range .Books}}{{template "book-card" .}}{{end}}
+    </div>
+    {{else}}
+    <p class="toc__state">No books have been published here yet.</p>
+    {{end}}
+  </section>
+
+  <section class="about-strip" aria-labelledby="author-heading">
+    <div class="container about-strip__inner">
+      <div>
+        <p class="kicker">The author</p>
+        <h2 id="author-heading" class="headline headline--lg">New York Times<br><em>bestselling author.</em></h2>
+        {{if .Lead}}<p class="deck">{{rich .Lead}}</p>{{end}}
+        <a class="btn btn--solid" href="/about">Read the bio</a>
+      </div>
+      <figure class="about-strip__portrait">
+        <img src="/static/img/steve-eubanks.jpg" alt="Steve Eubanks" width="640" height="800">
+      </figure>
+    </div>
+  </section>
+</article>
+{{end}}
