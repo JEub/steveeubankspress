@@ -1,29 +1,12 @@
-# Python Environment
-SEPressEnv/
-steveeubankspressenv/
-venv/
+# Local database and build output
+/data/
+*.db
+*.db-wal
+*.db-shm
+/site
+/bin/
 
-# Optimized files
-*.pyc
-__pycache__/
+# Secrets. deploy/site.env.example is the template and is tracked.
+.env
 
-instance/
-
-# Test files
-.pytest_cache/
-.coverage
-htmlcov/
-
-# build and dist files
-dist/
-build/
-
-*egg-info/
-*.egg-info/
-
-# Secret files and settings files
-.secret
-config.py
-
-# VS Code environment
-.vscode/
+.DS_Store

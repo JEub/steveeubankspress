@@ -1,0 +1,74 @@
+{{define "content"}}
+<article class="bd">
+  <header class="container bd__head">
+    <p class="kicker"><a href="/books">Back to all books</a></p>
+    {{if .Book.TagLine}}<p class="kicker bd__genre">{{.Book.TagLine}}</p>{{end}}
+    <h1 class="headline headline--xl bd__title">{{.Book.Title}}</h1>
+    {{if .Book.Subtitle}}<p class="deck bd__deck">{{.Book.Subtitle}}</p>{{end}}
+    <p class="byline">
+      By Steve Eubanks
+      {{if .Book.Published}} · Published {{.Book.Published}}{{end}}
+      {{if .Book.Publisher}} · {{.Book.Publisher}}{{end}}
+    </p>
+  </header>
+  <hr class="rule rule--double rule--accent">
+  <div class="container bd__layout">
+    <aside class="bd__cover">
+      <div class="bd__cover-frame">
+        {{if .Book.Cover}}
+        <img src="{{.Book.Cover}}" alt="Cover of {{.Book.Title}}" width="640" height="960">
+        {{else}}
+        <div class="bd__cover-placeholder"><span>{{.Book.Title}}</span></div>
+        {{end}}
+      </div>
+      {{if .Book.Buy}}
+      <div class="bd__buy">
+        <p class="kicker">Buy the book</p>
+        <ul class="bd__buy-list">
+          {{range .Book.Buy}}
+          <li>
+            <a href="{{.URL}}">
+              {{.Label}}
+              <span aria-hidden="true">→</span>
+            </a>
+          </li>
+          {{end}}
+        </ul>
+      </div>
+      {{end}}
+      {{if or .Book.ISBN .Book.PageCount .Book.Publisher .Book.Published}}
+      <dl class="bd__meta">
+        {{if .Book.ISBN}}<dt>ISBN</dt><dd>{{.Book.ISBN}}</dd>{{end}}
+        {{if .Book.PageCount}}<dt>Pages</dt><dd>{{.Book.PageCount}}</dd>{{end}}
+        {{if .Book.Publisher}}<dt>Publisher</dt><dd>{{.Book.Publisher}}</dd>{{end}}
+        {{if .Book.Published}}<dt>Published</dt><dd>{{.Book.Published}}</dd>{{end}}
+      </dl>
+      {{end}}
+    </aside>
+    <section class="bd__main" aria-label="Description">
+      {{if .Book.Description}}
+        {{range $i, $p := paragraphs .Book.Description}}
+        <p class="bd__lede{{if eq $i 0}} dropcap{{end}}">{{$p}}</p>
+        {{end}}
+      {{else}}
+      <p class="bd__lede">[Book description — to be provided]</p>
+      {{end}}
+      {{if .Book.Press}}
+      <div class="bd__press">
+        <h2 class="kicker">Praise and press</h2>
+        <ul class="bd__press-list">
+          {{range .Book.Press}}
+          <li>
+            {{if .PullQuote}}<blockquote>{{.PullQuote}}</blockquote>{{else}}<p class="bd__press-headline">{{.Headline}}</p>{{end}}
+            <cite>
+              {{if .URL}}<a href="{{.URL}}">{{.Outlet}}</a>{{else}}{{.Outlet}}{{end}}
+            </cite>
+          </li>
+          {{end}}
+        </ul>
+      </div>
+      {{end}}
+    </section>
+  </div>
+</article>
+{{end}}

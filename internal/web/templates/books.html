@@ -1,0 +1,31 @@
+{{define "content"}}
+<article class="catalog">
+  <header class="container catalog__head">
+    <p class="kicker">The catalog</p>
+    <h1 class="headline headline--xl">Books</h1>
+    <p class="deck">Every title on this site. Filter by tag, or browse the full list.</p>
+  </header>
+  <hr class="rule rule--double rule--accent catalog__rule">
+  <div class="container">
+    {{if .Tags}}
+    <nav class="catalog__filters" aria-label="Filter books by tag">
+      <span class="kicker kicker--ink">Filter</span>
+      <a class="catalog__filter{{if not .ActiveTag}} is-active{{end}}" href="/books" {{if not .ActiveTag}}aria-current="true"{{end}}>All titles</a>
+      {{range .Tags}}
+      <a class="catalog__filter{{if eq $.ActiveTag .}} is-active{{end}}" href="/books?tag={{urlquery .}}" {{if eq $.ActiveTag .}}aria-current="true"{{end}}>{{.}}</a>
+      {{end}}
+    </nav>
+    {{end}}
+
+    {{if .Books}}
+    <div class="catalog__grid">
+      {{range .Books}}{{template "book-card" .}}{{end}}
+    </div>
+    {{else if .TagQuery}}
+    <p class="catalog__state">No titles are tagged “{{.TagQuery}}”. <a href="/books">Show all titles</a>.</p>
+    {{else}}
+    <p class="catalog__state">No books have been published here yet.</p>
+    {{end}}
+  </div>
+</article>
+{{end}}

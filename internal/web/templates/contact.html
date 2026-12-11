@@ -1,0 +1,45 @@
+{{define "content"}}
+<article class="contact">
+  <header class="container contact__head">
+    <p class="kicker">Correspondence</p>
+    <h1 class="headline headline--xl">Get in <em>touch</em></h1>
+    {{if .Lead}}<p class="deck">{{rich .Lead}}</p>{{end}}
+    {{if .Rest}}{{range paragraphs .Rest}}<p class="deck">{{.}}</p>{{end}}{{end}}
+    <p class="deck">Email <a href="mailto:{{.Email}}">{{.Email}}</a>.</p>
+  </header>
+  <hr class="rule rule--double rule--accent contact__rule">
+  <div class="container contact__layout">
+    <form class="contact__form" action="mailto:{{.Email}}" method="post" enctype="text/plain">
+      <label>
+        <span class="kicker">Name</span>
+        <input name="name" type="text" autocomplete="name" required>
+      </label>
+      <label>
+        <span class="kicker">Email</span>
+        <input name="email" type="email" autocomplete="email" required>
+      </label>
+      <label>
+        <span class="kicker">Subject</span>
+        <select name="subject">
+          <option>Inquiry</option>
+          <option>Media / Press</option>
+          <option>Speaking</option>
+          <option>General</option>
+        </select>
+      </label>
+      <label>
+        <span class="kicker">Message</span>
+        <textarea name="body" rows="6" required></textarea>
+      </label>
+      <button class="btn btn--accent" type="submit">Send message</button>
+      <p class="contact__note">This opens your email program addressed to {{.Email}}. The site does not store the message.</p>
+    </form>
+    <aside class="contact__rail">
+      <div class="contact__card">
+        <h2 class="kicker">Inquiries</h2>
+        <p>[Media and speaking details — to be provided]</p>
+      </div>
+    </aside>
+  </div>
+</article>
+{{end}}

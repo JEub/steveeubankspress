@@ -1,0 +1,14 @@
+version: "2"
+sql:
+  - engine: sqlite
+    queries: internal/store/queries
+    schema: internal/store/schema.sql
+    gen:
+      go:
+        package: store
+        out: internal/store
+        sql_package: database/sql
+        # Nullable columns become pointers, so templates can distinguish
+        # "no subtitle" from an empty string.
+        emit_pointers_for_null_types: true
+        emit_empty_slices: true

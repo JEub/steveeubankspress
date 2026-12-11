@@ -1,0 +1,36 @@
+{{define "content"}}
+<article class="press">
+  <header class="container press__head">
+    <p class="kicker">Praise and press</p>
+    <h1 class="headline headline--xl">In the news</h1>
+    <p class="deck">Coverage linked to the books on this site.</p>
+  </header>
+  <hr class="rule rule--double rule--accent press__rule">
+  <div class="container">
+    {{if .Mentions}}
+    <ul class="press__list">
+      {{range .Mentions}}
+      <li class="press__item">
+        <div class="press__item-meta">
+          <p class="kicker">{{.Outlet}}</p>
+          {{if .Published}}<p class="byline">{{.Published}}</p>{{end}}
+        </div>
+        {{if .PullQuote}}
+        <blockquote class="press__quote">{{.PullQuote}}</blockquote>
+        {{else}}
+        <h2 class="press__headline">{{.Headline}}</h2>
+        {{end}}
+        {{if .PullQuote}}<h2 class="visually-hidden">{{.Headline}}</h2>{{end}}
+        <p class="press__attrib">
+          {{if .BookSlug}}on <a href="/books/{{.BookSlug}}"><em>{{.BookTitle}}</em></a>{{end}}
+          {{if .URL}} · <a href="{{.URL}}">Read at {{.Outlet}}</a>{{end}}
+        </p>
+      </li>
+      {{end}}
+    </ul>
+    {{else}}
+    <p class="press__state">No press mentions are on file yet.</p>
+    {{end}}
+  </div>
+</article>
+{{end}}

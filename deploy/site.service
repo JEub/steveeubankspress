@@ -1,0 +1,23 @@
+# Example systemd unit. Copy to /etc/systemd/system/steveeubankspress.service
+# and adjust the paths. Caddy, backups, and the admin UI are later PRs.
+#
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now steveeubankspress
+#   sudo -u site /usr/local/bin/site seed   # once, after the database directory exists
+
+[Unit]
+Description=Steve Eubanks Press
+After=network.target
+
+[Service]
+Type=simple
+User=site
+Group=site
+EnvironmentFile=/etc/steveeubankspress.env
+ExecStart=/usr/local/bin/site
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
