@@ -8,5 +8,6 @@
 
 # Secrets. deploy/site.env.example is the template and is tracked.
 .env
+/DEPLOYMENT.md
 
 .DS_Store
