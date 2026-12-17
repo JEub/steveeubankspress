@@ -1,0 +1,40 @@
+{{define "admin_content"}}
+<div class="admin-head">
+  <div>
+    <p class="kicker">Coverage</p>
+    <h1 class="headline headline--lg">Press Mentions</h1>
+  </div>
+  <a class="btn btn--accent" href="/admin/press/new">New press mention</a>
+</div>
+
+{{if .Mentions}}
+<div class="admin-table-wrap">
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>Outlet</th>
+        <th>Headline</th>
+        <th>Book</th>
+        <th>Published</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{range .Mentions}}
+      <tr>
+        <td><strong>{{.Outlet}}</strong></td>
+        <td><a href="/admin/press/{{.ID}}">{{.Headline}}</a></td>
+        <td>{{if .BookTitle}}{{.BookTitle}}{{else}}—{{end}}</td>
+        <td>{{if .PublishedOn}}{{.PublishedOn}}{{else}}—{{end}}</td>
+        <td class="admin-table__actions">
+          <a href="/admin/press/{{.ID}}">Edit</a>
+        </td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+</div>
+{{else}}
+<p>No press mentions yet. <a href="/admin/press/new">Add the first mention</a>.</p>
+{{end}}
+{{end}}

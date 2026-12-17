@@ -1,6 +1,7 @@
 package web
 
 import (
+	"crypto/rand"
 	"embed"
 	"fmt"
 	"html/template"
@@ -33,10 +34,12 @@ const (
 // into the binary with embed, so the droplet only needs the binary and the
 // SQLite file.
 type Server struct {
-	cfg   config.Config
-	store *store.Store
-	pages map[string]*template.Template
-	mux   *http.ServeMux
+	cfg        config.Config
+	store      *store.Store
+	pages      map[string]*template.Template
+	adminPages map[string]*template.Template
+	csrfSecret []byte
+	mux        *http.ServeMux
 }
 
 // pageData is the value every template executes with. Page handlers fill
@@ -73,7 +76,21 @@ func New(cfg config.Config, st *store.Store) (*Server, error) {
 	if err != nil {
 		return nil, err
 	}
-	s := &Server{cfg: cfg, store: st, pages: pages}
+	adminPages, err := parseAdminTemplates()
+	if err != nil {
+		return nil, err
+	}
+	secret := make([]byte, 32)
+	if _, err := rand.Read(secret); err != nil {
+		return nil, fmt.Errorf("csrf secret: %w", err)
+	}
+	s := &Server{
+		cfg:        cfg,
+		store:      st,
+		pages:      pages,
+		adminPages: adminPages,
+		csrfSecret: secret,
+	}
 	s.mux = s.routes()
 	return s, nil
 }
@@ -95,6 +112,44 @@ func (s *Server) routes() *http.ServeMux {
 	mux.HandleFunc("GET /sitemap.xml", s.handleSitemap)
 	mux.HandleFunc("GET /robots.txt", s.handleRobots)
 	mux.HandleFunc("GET /favicon.ico", s.handleFavicon)
+
+	// Admin authentication.
+	mux.HandleFunc("GET /admin/login", s.handleAdminLoginPage)
+	mux.HandleFunc("POST /admin/login", s.handleAdminLogin)
+	mux.HandleFunc("POST /admin/logout", s.requireAuth(s.handleAdminLogout))
+
+	// Admin portal (every route below requires an active user session).
+	mux.HandleFunc("GET /admin", s.requireAuth(s.handleAdminDashboard))
+	mux.HandleFunc("GET /admin/{$}", s.requireAuth(s.handleAdminDashboard))
+
+	mux.HandleFunc("GET /admin/books", s.requireAuth(s.handleAdminBooks))
+	mux.HandleFunc("GET /admin/books/new", s.requireAuth(s.handleAdminBookNew))
+	mux.HandleFunc("POST /admin/books/new", s.requireAuth(s.handleAdminBookCreate))
+	mux.HandleFunc("GET /admin/books/{id}", s.requireAuth(s.handleAdminBookEdit))
+	mux.HandleFunc("POST /admin/books/{id}", s.requireAuth(s.handleAdminBookUpdate))
+	mux.HandleFunc("POST /admin/books/{id}/delete", s.requireAuth(s.handleAdminBookDelete))
+
+	mux.HandleFunc("GET /admin/press", s.requireAuth(s.handleAdminPress))
+	mux.HandleFunc("GET /admin/press/new", s.requireAuth(s.handleAdminPressNew))
+	mux.HandleFunc("POST /admin/press/new", s.requireAuth(s.handleAdminPressCreate))
+	mux.HandleFunc("GET /admin/press/{id}", s.requireAuth(s.handleAdminPressEdit))
+	mux.HandleFunc("POST /admin/press/{id}", s.requireAuth(s.handleAdminPressUpdate))
+	mux.HandleFunc("POST /admin/press/{id}/delete", s.requireAuth(s.handleAdminPressDelete))
+
+	mux.HandleFunc("GET /admin/pages", s.requireAuth(s.handleAdminPages))
+	mux.HandleFunc("GET /admin/pages/{slug}", s.requireAuth(s.handleAdminPageEdit))
+	mux.HandleFunc("POST /admin/pages/{slug}", s.requireAuth(s.handleAdminPageUpdate))
+
+	mux.HandleFunc("GET /admin/tags", s.requireAuth(s.handleAdminTags))
+	mux.HandleFunc("POST /admin/tags/{id}/delete", s.requireAuth(s.handleAdminTagDelete))
+
+	mux.HandleFunc("GET /admin/users", s.requireSuperuser(s.handleAdminUsers))
+	mux.HandleFunc("GET /admin/users/new", s.requireSuperuser(s.handleAdminUserNew))
+	mux.HandleFunc("POST /admin/users/new", s.requireSuperuser(s.handleAdminUserCreate))
+	mux.HandleFunc("POST /admin/users/{id}/toggle-active", s.requireSuperuser(s.handleAdminUserToggleActive))
+
+	// Any unmatched /admin/* path still requires authentication first.
+	mux.HandleFunc("/admin/{rest...}", s.requireAuth(s.handleNotFound))
 
 	static, err := fs.Sub(staticFS, "static")
 	if err != nil {
@@ -134,6 +189,38 @@ func parseTemplates() (map[string]*template.Template, error) {
 	}
 
 	names := []string{"home", "books", "book", "press", "about", "contact", "notfound"}
+	pages := make(map[string]*template.Template, len(names))
+	for _, name := range names {
+		clone, err := base.Clone()
+		if err != nil {
+			return nil, err
+		}
+		if _, err := clone.ParseFS(templateFS, "templates/"+name+".html"); err != nil {
+			return nil, fmt.Errorf("parse %s: %w", name, err)
+		}
+		pages[name] = clone
+	}
+	return pages, nil
+}
+
+func parseAdminTemplates() (map[string]*template.Template, error) {
+	base, err := template.New("admin_layout").ParseFS(templateFS, "templates/admin_layout.html")
+	if err != nil {
+		return nil, fmt.Errorf("parse admin layout: %w", err)
+	}
+	names := []string{
+		"admin_login",
+		"admin_dashboard",
+		"admin_books",
+		"admin_book_form",
+		"admin_press",
+		"admin_press_form",
+		"admin_pages",
+		"admin_page_form",
+		"admin_tags",
+		"admin_users",
+		"admin_user_form",
+	}
 	pages := make(map[string]*template.Template, len(names))
 	for _, name := range names {
 		clone, err := base.Clone()

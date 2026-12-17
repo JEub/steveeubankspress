@@ -1,0 +1,35 @@
+{{define "admin_content"}}
+<div class="admin-head">
+  <div>
+    <p class="kicker">Editorial Desk</p>
+    <h1 class="headline headline--lg">Dashboard</h1>
+  </div>
+  <div class="admin-actions">
+    <a class="btn btn--accent" href="/admin/books/new">New book</a>
+    <a class="btn" href="/admin/press/new">New press mention</a>
+  </div>
+</div>
+
+<section class="admin-stats" aria-label="Catalog summary">
+  <a class="admin-stat" href="/admin/books">
+    <span class="kicker">Books</span>
+    <strong class="admin-stat__num">{{.Stats.TotalBooks}}</strong>
+    <span class="admin-stat__sub">{{.Stats.PublishedBooks}} published · {{.Stats.DraftBooks}} drafts</span>
+  </a>
+  <a class="admin-stat" href="/admin/press">
+    <span class="kicker">Press</span>
+    <strong class="admin-stat__num">{{.Stats.TotalPress}}</strong>
+    <span class="admin-stat__sub">Mentions on file</span>
+  </a>
+  <a class="admin-stat" href="/admin/tags">
+    <span class="kicker">Tags</span>
+    <strong class="admin-stat__num">{{.Stats.TotalTags}}</strong>
+    <span class="admin-stat__sub">Catalog topics</span>
+  </a>
+  <a class="admin-stat" href="/admin/pages">
+    <span class="kicker">Pages</span>
+    <strong class="admin-stat__num">{{.Stats.TotalPages}}</strong>
+    <span class="admin-stat__sub">About &amp; Contact</span>
+  </a>
+</section>
+{{end}}

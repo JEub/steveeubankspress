@@ -1,0 +1,38 @@
+{{define "admin_content"}}
+<div class="admin-head">
+  <div>
+    <p class="kicker">Taxonomy</p>
+    <h1 class="headline headline--lg">Tags</h1>
+  </div>
+</div>
+
+{{if .Tags}}
+<div class="admin-table-wrap">
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Books</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{range .Tags}}
+      <tr>
+        <td><strong>{{.Name}}</strong></td>
+        <td>{{.BookCount}}</td>
+        <td class="admin-table__actions">
+          <form action="/admin/tags/{{.ID}}/delete" method="post" onsubmit="return confirm('Delete tag {{.Name}}?');">
+            <input type="hidden" name="csrf_token" value="{{$.CSRFToken}}">
+            <button type="submit" class="btn admin-btn-sm admin-btn-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+</div>
+{{else}}
+<p>No tags yet. Add tags when editing a book.</p>
+{{end}}
+{{end}}

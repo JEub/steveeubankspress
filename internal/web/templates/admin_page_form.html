@@ -1,0 +1,28 @@
+{{define "admin_content"}}
+<div class="admin-head">
+  <div>
+    <p class="kicker"><a href="/admin/pages">← All pages</a></p>
+    <h1 class="headline headline--lg">Edit {{.Page.Title}}</h1>
+  </div>
+  <a class="btn" href="/{{.Page.Slug}}" target="_blank" rel="noopener">View live ↗</a>
+</div>
+
+<form class="admin-form admin-form--wide" action="/admin/pages/{{.Page.Slug}}" method="post">
+  <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+
+  <label class="admin-field">
+    <span class="kicker">Title *</span>
+    <input type="text" name="title" value="{{.Page.Title}}" required>
+  </label>
+
+  <label class="admin-field">
+    <span class="kicker">Body (blank lines separate paragraphs; &lt;em&gt; and &lt;strong&gt; supported)</span>
+    <textarea name="body" rows="12">{{.Page.Body}}</textarea>
+  </label>
+
+  <div class="admin-actions">
+    <button type="submit" class="btn btn--accent">Save page</button>
+    <a class="btn" href="/admin/pages">Cancel</a>
+  </div>
+</form>
+{{end}}

@@ -1,0 +1,60 @@
+{{define "admin_content"}}
+<div class="admin-head">
+  <div>
+    <p class="kicker"><a href="/admin/press">← All press</a></p>
+    <h1 class="headline headline--lg">{{if .IsNew}}New Press Mention{{else}}Edit Press Mention{{end}}</h1>
+  </div>
+  {{if not .IsNew}}
+  <form action="/admin/press/{{.PressID}}/delete" method="post" onsubmit="return confirm('Delete this press mention?');">
+    <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+    <button type="submit" class="btn admin-btn-danger">Delete</button>
+  </form>
+  {{end}}
+</div>
+
+<form class="admin-form admin-form--wide" action="{{if .IsNew}}/admin/press/new{{else}}/admin/press/{{.PressID}}{{end}}" method="post">
+  <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+
+  <div class="admin-grid-2">
+    <label class="admin-field">
+      <span class="kicker">Outlet *</span>
+      <input type="text" name="outlet" value="{{.Press.Outlet}}" required>
+    </label>
+    <label class="admin-field">
+      <span class="kicker">Published On (YYYY-MM-DD)</span>
+      <input type="text" name="published_on" value="{{.Press.PublishedOn}}" placeholder="2024-04-10">
+    </label>
+  </div>
+
+  <label class="admin-field">
+    <span class="kicker">Headline *</span>
+    <input type="text" name="headline" value="{{.Press.Headline}}" required>
+  </label>
+
+  <label class="admin-field">
+    <span class="kicker">Pull Quote</span>
+    <textarea name="pull_quote" rows="4">{{.Press.PullQuote}}</textarea>
+  </label>
+
+  <div class="admin-grid-2">
+    <label class="admin-field">
+      <span class="kicker">Article URL</span>
+      <input type="url" name="url" value="{{.Press.URL}}">
+    </label>
+    <label class="admin-field">
+      <span class="kicker">Linked Book</span>
+      <select name="book_id">
+        <option value="">None (general press)</option>
+        {{range .Books}}
+        <option value="{{.ID}}" {{if eq $.Press.BookID .ID}}selected{{end}}>{{.Title}}</option>
+        {{end}}
+      </select>
+    </label>
+  </div>
+
+  <div class="admin-actions">
+    <button type="submit" class="btn btn--accent">{{if .IsNew}}Add mention{{else}}Save changes{{end}}</button>
+    <a class="btn" href="/admin/press">Cancel</a>
+  </div>
+</form>
+{{end}}

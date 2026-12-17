@@ -1,0 +1,48 @@
+{{define "admin_content"}}
+<div class="admin-head">
+  <div>
+    <p class="kicker">Catalog</p>
+    <h1 class="headline headline--lg">Books</h1>
+  </div>
+  <a class="btn btn--accent" href="/admin/books/new">New book</a>
+</div>
+
+{{if .Books}}
+<div class="admin-table-wrap">
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>Order</th>
+        <th>Title</th>
+        <th>Status</th>
+        <th>Featured</th>
+        <th>Tags</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{range .Books}}
+      <tr>
+        <td>{{.SortOrder}}</td>
+        <td>
+          <strong><a href="/admin/books/{{.ID}}">{{.Title}}</a></strong>
+          <div class="admin-muted">/{{.Slug}}</div>
+        </td>
+        <td>
+          {{if .IsPublished}}<span class="admin-badge admin-badge--ok">Published</span>{{else}}<span class="admin-badge">Draft</span>{{end}}
+        </td>
+        <td>{{if .IsFeatured}}Yes{{else}}—{{end}}</td>
+        <td>{{if .Tags}}{{range $i, $t := .Tags}}{{if $i}}, {{end}}{{$t}}{{end}}{{else}}—{{end}}</td>
+        <td class="admin-table__actions">
+          <a href="/admin/books/{{.ID}}">Edit</a>
+          {{if .IsPublished}}<a href="/books/{{.Slug}}" target="_blank" rel="noopener">View</a>{{end}}
+        </td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+</div>
+{{else}}
+<p>No books yet. <a href="/admin/books/new">Add the first book</a>.</p>
+{{end}}
+{{end}}

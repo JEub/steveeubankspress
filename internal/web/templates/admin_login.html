@@ -1,0 +1,21 @@
+{{define "admin_content"}}
+<section class="admin-login">
+  <p class="kicker">Steve Eubanks Press</p>
+  <h1 class="headline headline--lg">Admin Sign In</h1>
+  <form class="admin-form" action="/admin/login" method="post">
+    <input type="hidden" name="next" value="{{.Next}}">
+    <label class="admin-field">
+      <span class="kicker">Email</span>
+      <input type="email" name="email" value="{{.UserEmail}}" autocomplete="email" required autofocus>
+    </label>
+    <label class="admin-field">
+      <span class="kicker">Password</span>
+      <input type="password" name="password" autocomplete="current-password" required>
+    </label>
+    <div class="admin-actions">
+      <button type="submit" class="btn btn--accent">Sign in</button>
+      <a href="/" class="btn">Back to site</a>
+    </div>
+  </form>
+</section>
+{{end}}

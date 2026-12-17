@@ -1,0 +1,48 @@
+{{define "admin_content"}}
+<div class="admin-head">
+  <div>
+    <p class="kicker">Access</p>
+    <h1 class="headline headline--lg">Users</h1>
+  </div>
+  <a class="btn btn--accent" href="/admin/users/new">New user</a>
+</div>
+
+{{if .Users}}
+<div class="admin-table-wrap">
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>Email</th>
+        <th>Name</th>
+        <th>Role</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{range .Users}}
+      <tr>
+        <td><strong>{{.Email}}</strong></td>
+        <td>{{if .FullName}}{{.FullName}}{{else}}—{{end}}</td>
+        <td>{{if .IsSuperuser}}Superuser{{else}}Editor{{end}}</td>
+        <td>
+          {{if .IsActive}}<span class="admin-badge admin-badge--ok">Active</span>{{else}}<span class="admin-badge">Disabled</span>{{end}}
+        </td>
+        <td class="admin-table__actions">
+          {{if ne .ID $.User.ID}}
+          <form action="/admin/users/{{.ID}}/toggle-active" method="post">
+            <input type="hidden" name="csrf_token" value="{{$.CSRFToken}}">
+            <input type="hidden" name="active" value="{{if .IsActive}}0{{else}}1{{end}}">
+            <button type="submit" class="btn admin-btn-sm">{{if .IsActive}}Disable{{else}}Enable{{end}}</button>
+          </form>
+          {{else}}
+          <span class="admin-muted">Current session</span>
+          {{end}}
+        </td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+</div>
+{{end}}
+{{end}}

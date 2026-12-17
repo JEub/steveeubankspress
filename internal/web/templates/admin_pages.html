@@ -1,0 +1,38 @@
+{{define "admin_content"}}
+<div class="admin-head">
+  <div>
+    <p class="kicker">Copy</p>
+    <h1 class="headline headline--lg">Pages</h1>
+  </div>
+</div>
+
+{{if .Pages}}
+<div class="admin-table-wrap">
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>Slug</th>
+        <th>Title</th>
+        <th>Updated</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{range .Pages}}
+      <tr>
+        <td><code>/{{.Slug}}</code></td>
+        <td><strong><a href="/admin/pages/{{.Slug}}">{{.Title}}</a></strong></td>
+        <td>{{.UpdatedAt}}</td>
+        <td class="admin-table__actions">
+          <a href="/admin/pages/{{.Slug}}">Edit</a>
+          <a href="/{{.Slug}}" target="_blank" rel="noopener">View</a>
+        </td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+</div>
+{{else}}
+<p>No pages seeded yet.</p>
+{{end}}
+{{end}}

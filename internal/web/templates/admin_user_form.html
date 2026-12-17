@@ -1,0 +1,37 @@
+{{define "admin_content"}}
+<div class="admin-head">
+  <div>
+    <p class="kicker"><a href="/admin/users">← All users</a></p>
+    <h1 class="headline headline--lg">New User</h1>
+  </div>
+</div>
+
+<form class="admin-form" action="/admin/users/new" method="post">
+  <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+
+  <label class="admin-field">
+    <span class="kicker">Email *</span>
+    <input type="email" name="email" value="{{.UserEmail}}" required>
+  </label>
+
+  <label class="admin-field">
+    <span class="kicker">Full Name</span>
+    <input type="text" name="full_name" value="{{.UserName}}">
+  </label>
+
+  <label class="admin-field">
+    <span class="kicker">Password (min 8 characters) *</span>
+    <input type="password" name="password" minlength="8" required>
+  </label>
+
+  <label class="admin-check">
+    <input type="checkbox" name="is_superuser" {{if .Superuser}}checked{{end}}>
+    <span>Superuser (can manage users)</span>
+  </label>
+
+  <div class="admin-actions">
+    <button type="submit" class="btn btn--accent">Create user</button>
+    <a class="btn" href="/admin/users">Cancel</a>
+  </div>
+</form>
+{{end}}

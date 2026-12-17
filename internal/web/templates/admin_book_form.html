@@ -1,0 +1,117 @@
+{{define "admin_content"}}
+<div class="admin-head">
+  <div>
+    <p class="kicker"><a href="/admin/books">← All books</a></p>
+    <h1 class="headline headline--lg">{{if .IsNew}}New Book{{else}}Edit Book{{end}}</h1>
+  </div>
+  {{if not .IsNew}}
+  <form action="/admin/books/{{.BookID}}/delete" method="post" onsubmit="return confirm('Delete this book permanently?');">
+    <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+    <button type="submit" class="btn admin-btn-danger">Delete book</button>
+  </form>
+  {{end}}
+</div>
+
+<form class="admin-form admin-form--wide" action="{{if .IsNew}}/admin/books/new{{else}}/admin/books/{{.BookID}}{{end}}" method="post">
+  <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+
+  <div class="admin-grid-2">
+    <label class="admin-field">
+      <span class="kicker">Title *</span>
+      <input type="text" name="title" value="{{.Book.Title}}" required>
+    </label>
+    <label class="admin-field">
+      <span class="kicker">Slug (auto-generated if blank)</span>
+      <input type="text" name="slug" value="{{.Book.Slug}}" placeholder="all-american">
+    </label>
+  </div>
+
+  <label class="admin-field">
+    <span class="kicker">Subtitle</span>
+    <input type="text" name="subtitle" value="{{.Book.Subtitle}}">
+  </label>
+
+  <label class="admin-field">
+    <span class="kicker">Description (blank lines separate paragraphs; &lt;em&gt; and &lt;strong&gt; supported)</span>
+    <textarea name="description" rows="8">{{.Book.Description}}</textarea>
+  </label>
+
+  <div class="admin-grid-2">
+    <label class="admin-field">
+      <span class="kicker">Cover Image URL</span>
+      <input type="text" name="cover_image_url" value="{{.Book.CoverImageURL}}" placeholder="/static/covers/all-american.jpg">
+    </label>
+    <label class="admin-field">
+      <span class="kicker">Tags (comma-separated)</span>
+      <input type="text" name="tags" value="{{.Book.Tags}}" placeholder="Golf, Biography, History">
+    </label>
+  </div>
+
+  <div class="admin-grid-3">
+    <label class="admin-field">
+      <span class="kicker">Publisher</span>
+      <input type="text" name="publisher" value="{{.Book.Publisher}}">
+    </label>
+    <label class="admin-field">
+      <span class="kicker">Publication Date (YYYY-MM-DD)</span>
+      <input type="text" name="publication_date" value="{{.Book.PublicationDate}}" placeholder="2014-05-06">
+    </label>
+    <label class="admin-field">
+      <span class="kicker">ISBN</span>
+      <input type="text" name="isbn" value="{{.Book.ISBN}}">
+    </label>
+  </div>
+
+  <div class="admin-grid-3">
+    <label class="admin-field">
+      <span class="kicker">Page Count</span>
+      <input type="number" name="page_count" value="{{.Book.PageCount}}" min="0">
+    </label>
+    <label class="admin-field">
+      <span class="kicker">Sort Order</span>
+      <input type="number" name="sort_order" value="{{.Book.SortOrder}}">
+    </label>
+    <div class="admin-checks">
+      <label class="admin-check">
+        <input type="checkbox" name="is_published" {{if .Book.IsPublished}}checked{{end}}>
+        <span>Published</span>
+      </label>
+      <label class="admin-check">
+        <input type="checkbox" name="is_featured" {{if .Book.IsFeatured}}checked{{end}}>
+        <span>Featured</span>
+      </label>
+    </div>
+  </div>
+
+  <fieldset class="admin-fieldset">
+    <legend class="kicker">Store Links</legend>
+    <div class="admin-grid-2">
+      <label class="admin-field">
+        <span class="kicker">Amazon URL</span>
+        <input type="url" name="amazon_url" value="{{.Book.AmazonURL}}">
+      </label>
+      <label class="admin-field">
+        <span class="kicker">Barnes &amp; Noble URL</span>
+        <input type="url" name="barnes_noble_url" value="{{.Book.BarnesNobleURL}}">
+      </label>
+      <label class="admin-field">
+        <span class="kicker">Bookshop.org URL</span>
+        <input type="url" name="bookshop_url" value="{{.Book.BookshopURL}}">
+      </label>
+      <label class="admin-field">
+        <span class="kicker">Publisher URL</span>
+        <input type="url" name="publisher_url" value="{{.Book.PublisherURL}}">
+      </label>
+      <label class="admin-field">
+        <span class="kicker">Audiobook URL</span>
+        <input type="url" name="audiobook_url" value="{{.Book.AudiobookURL}}">
+      </label>
+    </div>
+  </fieldset>
+
+  <div class="admin-actions">
+    <button type="submit" class="btn btn--accent">{{if .IsNew}}Create book{{else}}Save changes{{end}}</button>
+    <a class="btn" href="/admin/books">Cancel</a>
+  </div>
+</form>
+{{end}}

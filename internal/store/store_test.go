@@ -26,21 +26,32 @@ func TestMigrationMatchesSchema(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	mig, err := os.ReadFile("migrations/00001_schema.sql")
+	files, err := filepath.Glob("migrations/*.sql")
 	if err != nil {
 		t.Fatal(err)
 	}
+	if len(files) == 0 {
+		t.Fatal("no migration files found")
+	}
 	const upMark = "-- +goose Up\n"
 	const downMark = "\n-- +goose Down\n"
-	text := string(mig)
-	start := strings.Index(text, upMark)
-	end := strings.Index(text, downMark)
-	if start < 0 || end < 0 || end < start {
-		t.Fatal("migration is missing goose Up/Down markers")
+	var ups []string
+	for _, f := range files {
+		mig, err := os.ReadFile(f)
+		if err != nil {
+			t.Fatal(err)
+		}
+		text := string(mig)
+		start := strings.Index(text, upMark)
+		end := strings.Index(text, downMark)
+		if start < 0 || end < 0 || end < start {
+			t.Fatalf("%s is missing goose Up/Down markers", f)
+		}
+		ups = append(ups, strings.TrimSpace(text[start+len(upMark):end]))
 	}
-	up := text[start+len(upMark) : end]
-	if strings.TrimSpace(up) != strings.TrimSpace(string(schema)) {
-		t.Fatal("migrations/00001_schema.sql Up section drifted from schema.sql")
+	combined := strings.Join(ups, "\n\n")
+	if combined != strings.TrimSpace(string(schema)) {
+		t.Fatal("migrations Up sections drifted from schema.sql")
 	}
 }
 

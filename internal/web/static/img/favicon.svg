@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Black square tile & double green border -->
+  <rect width="64" height="64" fill="#060B06"/>
+  <rect x="2" y="2" width="60" height="60" fill="none" stroke="#4CA858" stroke-width="1.6"/>
+  <rect x="5" y="5" width="54" height="54" fill="none" stroke="#4CA858" stroke-width="1"/>
+
+  <!-- Subtle stipple texture -->
+  <g fill="#2A5E31" opacity="0.55">
+    <circle cx="11" cy="11" r="0.7"/><circle cx="24" cy="9" r="0.7"/><circle cx="38" cy="9" r="0.7"/>
+    <circle cx="53" cy="24" r="0.7"/><circle cx="55" cy="36" r="0.7"/><circle cx="10" cy="40" r="0.7"/>
+    <circle cx="26" cy="54" r="0.7"/><circle cx="39" cy="55" r="0.7"/><circle cx="14" cy="26" r="0.7"/>
+    <circle cx="46" cy="42" r="0.7"/><circle cx="21" cy="34" r="0.7"/><circle cx="43" cy="23" r="0.7"/>
+  </g>
+
+  <!-- Botanical foliage -->
+  <g fill="#4CA858" stroke="#4CA858" stroke-linecap="round" stroke-linejoin="round" opacity="0.78">
+    <!-- Left ascending stem & leaves -->
+    <path d="M10 55 Q12 41 18 32 Q12 22 14 11" fill="none" stroke-width="1.6"/>
+    <path d="M15 36 Q22 33 27 35 Q21 38 15 36 Z"/>
+    <path d="M12 44 Q8 39 10 34 Q14 37 12 44 Z"/>
+    <path d="M14 26 Q9 22 11 17 Q16 20 14 26 Z"/>
+    <!-- Top-left trefoil -->
+    <path d="M14 14 Q11 9 16 9 Q18 12 14 14 Z"/>
+    <path d="M16 14 Q21 9 23 13 Q19 16 16 14 Z"/>
+    <path d="M15 16 Q19 20 16 22 Q13 19 15 16 Z"/>
+
+    <!-- Top-right daisy flower -->
+    <g transform="translate(49, 15)">
+      <ellipse cx="0" cy="-5.2" rx="1.6" ry="3.2"/>
+      <ellipse cx="0" cy="5.2" rx="1.6" ry="3.2"/>
+      <ellipse cx="-5.2" cy="0" rx="3.2" ry="1.6"/>
+      <ellipse cx="5.2" cy="0" rx="3.2" ry="1.6"/>
+      <ellipse cx="-3.7" cy="-3.7" rx="1.5" ry="3" transform="rotate(-45 -3.7 -3.7)"/>
+      <ellipse cx="3.7" cy="3.7" rx="1.5" ry="3" transform="rotate(-45 3.7 3.7)"/>
+      <ellipse cx="3.7" cy="-3.7" rx="1.5" ry="3" transform="rotate(45 3.7 -3.7)"/>
+      <ellipse cx="-3.7" cy="3.7" rx="1.5" ry="3" transform="rotate(45 -3.7 3.7)"/>
+      <circle cx="0" cy="0" r="2.2" fill="#060B06" stroke-width="1"/>
+    </g>
+
+    <!-- Right-side scrolling stem & leaves -->
+    <path d="M49 21 Q48 28 42 32 Q51 35 55 41" fill="none" stroke-width="1.4"/>
+    <path d="M44 26 Q52 24 54 29 Q47 30 44 26 Z"/>
+    <path d="M44 37 Q51 38 52 43 Q46 41 44 37 Z"/>
+
+    <!-- Bottom-right rosette flower -->
+    <g transform="translate(48, 49)">
+      <circle cx="0" cy="-3.8" r="2.4"/>
+      <circle cx="3.8" cy="0" r="2.4"/>
+      <circle cx="0" cy="3.8" r="2.4"/>
+      <circle cx="-3.8" cy="0" r="2.4"/>
+      <circle cx="0" cy="0" r="1.8" fill="#060B06" stroke-width="1"/>
+    </g>
+
+    <!-- Inner-curve leaves around the S -->
+    <path d="M35 19 Q31 22 33 26 Q37 23 35 19 Z"/>
+    <path d="M27 42 Q23 45 25 49 Q29 46 27 42 Z"/>
+  </g>
+
+  <!-- Bright white ornamental Tuscan S -->
+  <g stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round" transform="rotate(180 32 32)">
+    <!-- Main S body with pointed spurs -->
+    <path fill="#FFFFFF"
+      d="M44.5 10.5c-2.6 2-5.4 1.6-8.4.4-2-.8-4.1-1.2-6.3-1.2-7.3 0-12.3 4.8-12.3 11.4 0 5.4 3.4 9.1 10.2 12.2l4.4 2c5.5 2.5 7.9 4.9 7.9 8.7 0 4.8-3.8 8.3-9.3 8.3-2.9 0-5.4-.7-7.8-1.8-2.2 1-3.5 1.8-4.5 3.1v-11c0-3.2 2.2-5.5 5.3-5.5 3.3 0 5.6 2.3 5.6 5.4 0 3.2-2.4 5.5-5.6 5.5-1.1 0-2-.3-2.8-.8 1.5 2.4 4.7 3.8 8.8 3.8 4.8 0 8.1-3.1 8.1-7.1 0-3.4-2.1-5.6-7.4-8.1l-4.5-2.1c-6.3-2.9-9.2-6.4-9.2-11.6 0-6.5 5.4-11.4 13.1-11.4 3.8 0 7.4 1.2 10.3 3.2 1.7-1.1 3-2.1 4.4-3.9v11.2c0 3.2-2.2 5.5-5.3 5.5-3.3 0-5.6-2.3-5.6-5.4 0-3.2 2.4-5.5 5.6-5.5 1.1 0 2 .3 2.8.8v-6.6z"/>
+    <!-- Hollow eyes inside the upper-right and lower-left coils -->
+    <circle cx="40.2" cy="19.6" r="2.2" fill="#060B06" stroke="none"/>
+    <circle cx="23.8" cy="44.4" r="2.2" fill="#060B06" stroke="none"/>
+    <!-- Flanking inline swash strokes -->
+    <path fill="#FFFFFF" stroke="none"
+      d="M23.5 16.5c-1.8 3.4-1.3 7.2 2.4 10.5 2.9 2.5 7 4.4 12.1 6.7-5.6-1.9-10-3.8-13.2-6.6-3.4-3-4-7.1-1.3-10.6z"/>
+    <path fill="#FFFFFF" stroke="none"
+      d="M40.5 47.5c1.8-3.4 1.3-7.2-2.4-10.5-2.9-2.5-7-4.4-12.1-6.7 5.6 1.9 10 3.8 13.2 6.6 3.4 3 4 7.1 1.3 10.6z"/>
+  </g>
+</svg>

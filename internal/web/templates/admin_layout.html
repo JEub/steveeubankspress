@@ -1,0 +1,49 @@
+{{define "admin_layout"}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>{{.Title}} · Admin · Steve Eubanks</title>
+  <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;0,6..96,900;1,6..96,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Archivo:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="/static/site.css?v=2">
+</head>
+<body class="admin-body">
+  {{if .User.ID}}
+  <header class="admin-header">
+    <div class="container admin-header__inner">
+      <div class="admin-header__brand">
+        <a href="/admin" class="admin-brand">Steve Eubanks <span>Desk</span></a>
+        <a href="/" class="admin-view-site" target="_blank" rel="noopener">View site ↗</a>
+      </div>
+      <nav class="admin-nav" aria-label="Admin">
+        <a href="/admin" {{if eq .Active "dashboard"}}class="is-active"{{end}}>Dashboard</a>
+        <a href="/admin/books" {{if eq .Active "books"}}class="is-active"{{end}}>Books</a>
+        <a href="/admin/press" {{if eq .Active "press"}}class="is-active"{{end}}>Press</a>
+        <a href="/admin/pages" {{if eq .Active "pages"}}class="is-active"{{end}}>Pages</a>
+        <a href="/admin/tags" {{if eq .Active "tags"}}class="is-active"{{end}}>Tags</a>
+        {{if .User.IsSuperuser}}
+        <a href="/admin/users" {{if eq .Active "users"}}class="is-active"{{end}}>Users</a>
+        {{end}}
+      </nav>
+      <div class="admin-header__user">
+        <span class="admin-user-email">{{.User.Email}}</span>
+        <form action="/admin/logout" method="post">
+          <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+          <button type="submit" class="btn admin-btn-sm">Sign out</button>
+        </form>
+      </div>
+    </div>
+  </header>
+  {{end}}
+
+  <main class="container admin-main">
+    {{if .Notice}}<p class="admin-alert admin-alert--ok" role="status">{{.Notice}}</p>{{end}}
+    {{if .Error}}<p class="admin-alert admin-alert--err" role="alert">{{.Error}}</p>{{end}}
+    {{template "admin_content" .}}
+  </main>
+</body>
+</html>
+{{end}}
