@@ -1,7 +1,7 @@
 {{define "content"}}
 <article class="bd">
   <header class="container bd__head">
-    <p class="kicker"><a href="/books">Back to all books</a></p>
+    <p class="kicker"><a class="bd__back" href="/books"><span aria-hidden="true">←</span> Back to all books</a></p>
     {{if .Book.TagLine}}<p class="kicker bd__genre">{{.Book.TagLine}}</p>{{end}}
     <h1 class="headline headline--xl bd__title">{{.Book.Title}}</h1>
     {{if .Book.Subtitle}}<p class="deck bd__deck">{{.Book.Subtitle}}</p>{{end}}

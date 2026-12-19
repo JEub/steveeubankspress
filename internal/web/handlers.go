@@ -39,6 +39,9 @@ func (s *Server) handleHome(w http.ResponseWriter, r *http.Request) {
 
 func (s *Server) handleBooks(w http.ResponseWriter, r *http.Request) {
 	tag := strings.TrimSpace(r.URL.Query().Get("tag"))
+	query := strings.TrimSpace(r.URL.Query().Get("q"))
+	featuredOnly := r.URL.Query().Get("featured") == "1"
+
 	var (
 		books []store.CatalogBook
 		err   error
@@ -52,6 +55,9 @@ func (s *Server) handleBooks(w http.ResponseWriter, r *http.Request) {
 		s.fail(w, r, err)
 		return
 	}
+	if featuredOnly || query != "" {
+		books = filterBooks(books, featuredOnly, query)
+	}
 	tags, err := s.store.ListTags(r.Context())
 	if err != nil {
 		s.fail(w, r, err)
@@ -62,16 +68,58 @@ func (s *Server) handleBooks(w http.ResponseWriter, r *http.Request) {
 	data.Books = toBookViews(books)
 	data.Tags = tags
 	data.TagQuery = tag
+	data.SearchQuery = query
+	data.FeaturedOnly = featuredOnly
 	for _, name := range tags {
 		if strings.EqualFold(name, tag) {
 			data.ActiveTag = name
 			break
 		}
 	}
+	qParams := url.Values{}
 	if tag != "" {
-		data.Canonical = s.canonical("/books?tag=" + url.QueryEscape(tag))
+		qParams.Set("tag", tag)
+	}
+	if featuredOnly {
+		qParams.Set("featured", "1")
+	}
+	if query != "" {
+		qParams.Set("q", query)
+	}
+	if len(qParams) > 0 {
+		data.Canonical = s.canonical("/books?" + qParams.Encode())
 	}
 	s.render(w, "books", data)
+}
+
+func filterBooks(books []store.CatalogBook, featuredOnly bool, query string) []store.CatalogBook {
+	q := strings.ToLower(strings.TrimSpace(query))
+	out := make([]store.CatalogBook, 0, len(books))
+	for _, b := range books {
+		if featuredOnly && !b.IsFeatured {
+			continue
+		}
+		if q != "" && !bookMatchesQuery(b, q) {
+			continue
+		}
+		out = append(out, b)
+	}
+	return out
+}
+
+func bookMatchesQuery(b store.CatalogBook, q string) bool {
+	if strings.Contains(strings.ToLower(b.Title), q) ||
+		strings.Contains(strings.ToLower(b.Subtitle), q) ||
+		strings.Contains(strings.ToLower(b.Description), q) ||
+		strings.Contains(strings.ToLower(b.Publisher), q) {
+		return true
+	}
+	for _, t := range b.Tags {
+		if strings.Contains(strings.ToLower(t), q) {
+			return true
+		}
+	}
+	return false
 }
 
 func (s *Server) handleBook(w http.ResponseWriter, r *http.Request) {

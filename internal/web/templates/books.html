@@ -7,25 +7,39 @@
   </header>
   <hr class="rule rule--double rule--accent catalog__rule">
   <div class="container">
-    {{if .Tags}}
-    <nav class="catalog__filters" aria-label="Filter books by tag">
-      <span class="kicker kicker--ink">Filter</span>
-      <a class="catalog__filter{{if not .ActiveTag}} is-active{{end}}" href="/books" {{if not .ActiveTag}}aria-current="true"{{end}}>All titles</a>
-      {{range .Tags}}
-      <a class="catalog__filter{{if eq $.ActiveTag .}} is-active{{end}}" href="/books?tag={{urlquery .}}" {{if eq $.ActiveTag .}}aria-current="true"{{end}}>{{.}}</a>
-      {{end}}
-    </nav>
-    {{end}}
-
-    {{if .Books}}
-    <div class="catalog__grid">
-      {{range .Books}}{{template "book-card" .}}{{end}}
+    <div class="catalog__toolbar">
+      <nav class="catalog__filters" aria-label="Filter books">
+        <span class="kicker kicker--ink">Filter</span>
+        <a class="catalog__filter{{if and (not .ActiveTag) (not .FeaturedOnly)}} is-active{{end}}" href="/books{{if .SearchQuery}}?q={{urlquery .SearchQuery}}{{end}}" {{if and (not .ActiveTag) (not .FeaturedOnly)}}aria-current="true"{{end}}>All titles</a>
+        <a class="catalog__filter{{if .FeaturedOnly}} is-active{{end}}" href="/books?featured=1{{if .SearchQuery}}&amp;q={{urlquery .SearchQuery}}{{end}}" {{if .FeaturedOnly}}aria-current="true"{{end}}>Featured</a>
+        {{range .Tags}}
+        <a class="catalog__filter{{if eq $.ActiveTag .}} is-active{{end}}" href="/books?tag={{urlquery .}}{{if $.SearchQuery}}&amp;q={{urlquery $.SearchQuery}}{{end}}" {{if eq $.ActiveTag .}}aria-current="true"{{end}}>{{.}}</a>
+        {{end}}
+      </nav>
+      <form class="catalog__search" action="/books" method="get" role="search">
+        {{if .ActiveTag}}<input type="hidden" name="tag" value="{{.ActiveTag}}">{{end}}
+        {{if .FeaturedOnly}}<input type="hidden" name="featured" value="1">{{end}}
+        <label class="visually-hidden" for="book-search">Search books</label>
+        <input id="book-search" type="search" name="q" value="{{.SearchQuery}}" placeholder="Search titles or topics…">
+        <button class="btn" type="submit">Search</button>
+        {{if or .SearchQuery .ActiveTag .FeaturedOnly}}
+        <a class="catalog__clear" href="/books">Clear</a>
+        {{end}}
+      </form>
     </div>
-    {{else if .TagQuery}}
-    <p class="catalog__state">No titles are tagged “{{.TagQuery}}”. <a href="/books">Show all titles</a>.</p>
-    {{else}}
-    <p class="catalog__state">No books have been published here yet.</p>
-    {{end}}
+
+    <div id="catalog-results" aria-live="polite">
+      {{if .Books}}
+      <div class="catalog__grid">
+        {{range .Books}}{{template "book-card" .}}{{end}}
+      </div>
+      {{else if or .TagQuery .SearchQuery .FeaturedOnly}}
+      <p class="catalog__state">No titles match your filter{{if .TagQuery}} (“{{.TagQuery}}”){{end}}{{if .SearchQuery}} (“{{.SearchQuery}}”){{end}}. <a href="/books">Show all titles</a>.</p>
+      {{else}}
+      <p class="catalog__state">No books have been published here yet.</p>
+      {{end}}
+    </div>
   </div>
 </article>
+<script defer src="/static/catalog.js"></script>
 {{end}}

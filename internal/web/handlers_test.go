@@ -274,3 +274,34 @@ func TestRichTextEscapesScripts(t *testing.T) {
 		t.Fatalf("script tag survived: %s", got)
 	}
 }
+
+func TestBooksSearchAndFeaturedFilter(t *testing.T) {
+	ts, _ := newServer(t, true)
+
+	// Featured filter shows All American (featured) and hides The Pro (non-featured).
+	status, body := get(t, ts.URL+"/books?featured=1")
+	if status != http.StatusOK {
+		t.Fatalf("featured filter status %d", status)
+	}
+	if !strings.Contains(body, "All American") || strings.Contains(body, "The Pro") {
+		t.Fatal("featured filter did not narrow catalog")
+	}
+
+	// Search query matches title/description case-insensitively.
+	status, body = get(t, ts.URL+"/books?q=augusta")
+	if status != http.StatusOK {
+		t.Fatalf("search status %d", status)
+	}
+	if !strings.Contains(body, "Augusta") || strings.Contains(body, "All American") {
+		t.Fatal("search query did not filter books")
+	}
+
+	// Book detail has the clickable Back to all books link.
+	status, body = get(t, ts.URL+"/books/all-american")
+	if status != http.StatusOK {
+		t.Fatalf("book detail status %d", status)
+	}
+	if !strings.Contains(body, `<a class="bd__back" href="/books">`) {
+		t.Fatal("book detail missing bd__back link")
+	}
+}

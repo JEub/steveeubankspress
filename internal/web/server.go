@@ -57,12 +57,14 @@ type pageData struct {
 	Year        int
 
 	Featured  *bookView
-	Books     []bookView
-	Book      *bookView
-	Tags      []string
-	TagQuery  string
-	ActiveTag string
-	Mentions  []pressView
+	Books        []bookView
+	Book         *bookView
+	Tags         []string
+	TagQuery     string
+	ActiveTag    string
+	SearchQuery  string
+	FeaturedOnly bool
+	Mentions     []pressView
 	Lead      string
 	Rest      string
 	Body      string
